@@ -1,0 +1,2757 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050505" />
+    <meta
+      name="description"
+      content="Abhijith.S.S — CSE (AI & ML). Neural modeling, applied machine learning, and intelligent systems."
+    />
+    <title>Abhijith.S.S — CSE (AI &amp; ML)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #050505;
+        --surface: #090909;
+        --elevated: #0f0f12;
+        --fg: #f5f5f3;
+        --muted: #a8a8a2;
+        --dim: #6e6e6a;
+        --crimson: #e11d2e;
+        --crimson-bright: #f42a3b;
+        --line: rgba(245, 245, 243, 0.12);
+        --line-strong: rgba(245, 245, 243, 0.24);
+        --nav-bg: rgba(5, 5, 5, 0.72);
+        --nav-bg-scrolled: rgba(5, 5, 5, 0.92);
+        --glass-bg: rgba(255, 255, 255, 0.06);
+        --glass-border: rgba(255, 255, 255, 0.22);
+        --glass-text: rgba(245, 245, 243, 0.28);
+        --glass-stroke: rgba(245, 245, 243, 0.45);
+        --vignette: rgba(0, 0, 0, 0.56);
+        --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+        --sans: "Inter", system-ui, sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, monospace;
+        --ease-cinema: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      html[data-theme="light"] {
+        --bg: #f3f2ec;
+        --surface: #eae8e0;
+        --elevated: #ffffff;
+        --fg: #111113;
+        --muted: #52525b;
+        --dim: #71717a;
+        --crimson: #d11426;
+        --crimson-bright: #e11d2e;
+        --line: rgba(17, 17, 19, 0.12);
+        --line-strong: rgba(17, 17, 19, 0.24);
+        --nav-bg: rgba(243, 242, 236, 0.76);
+        --nav-bg-scrolled: rgba(243, 242, 236, 0.94);
+        --glass-bg: rgba(255, 255, 255, 0.36);
+        --glass-border: rgba(17, 17, 19, 0.16);
+        --glass-text: rgba(17, 17, 19, 0.14);
+        --glass-stroke: rgba(17, 17, 19, 0.35);
+        --vignette: rgba(17, 17, 19, 0.1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--bg);
+        color: var(--fg);
+        overflow-x: clip;
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+        transition: background 0.75s var(--ease-cinema), color 0.75s var(--ease-cinema);
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: var(--sans);
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        transition: background 0.75s var(--ease-cinema), color 0.75s var(--ease-cinema);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        cursor: pointer;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul {
+        margin: 0;
+        padding: 0;
+      }
+
+      ul {
+        list-style: none;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--crimson);
+        outline-offset: 3px;
+      }
+
+      ::selection {
+        background: var(--crimson);
+        color: #f5f5f3;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 80rem;
+        margin: 0 auto;
+        padding-inline: max(1rem, env(safe-area-inset-left));
+      }
+
+      @media (min-width: 768px) {
+        .container {
+          padding-inline: 2rem;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .container {
+          padding-inline: 2.5rem;
+        }
+      }
+
+      .font-display {
+        font-family: var(--display);
+      }
+
+      .font-mono {
+        font-family: var(--mono);
+      }
+
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 0.6875rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--crimson);
+      }
+
+      .display-hero {
+        font-family: var(--display);
+        font-size: clamp(3.6rem, 17vw, 14.5rem);
+        font-weight: 800;
+        line-height: 0.85;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+      }
+
+      .display-chapter {
+        font-family: var(--display);
+        font-size: clamp(2.5rem, 8vw, 6.2rem);
+        font-weight: 700;
+        line-height: 0.9;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+      }
+
+      /* =====================================================================
+         Pure Black Physics Opening ("I" Drop + Glowing Dot + ABHIJITH S S)
+         ===================================================================== */
+      .intro-curtain {
+        position: fixed;
+        inset: 0;
+        z-index: 120;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #000000;
+        color: #f5f5f3;
+        overflow: hidden;
+        perspective: 1400px;
+        transition: opacity 1.35s var(--ease-cinema);
+      }
+
+      .intro-curtain.is-done {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .intro-flip-card {
+        position: relative;
+        width: 100%;
+        display: grid;
+        place-items: center;
+        transform-style: preserve-3d;
+        transition: transform 1.15s var(--ease-cinema);
+      }
+
+      .intro-flip-card.is-flipped {
+        transform: rotateX(180deg);
+      }
+
+      .intro-face {
+        grid-area: 1 / 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+      }
+
+      .intro-face-back {
+        transform: rotateX(-180deg);
+      }
+
+      .intro-name-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: center;
+        gap: clamp(0.12rem, 0.7vw, 0.45rem);
+        padding: 0 1rem;
+      }
+
+      .intro-char {
+        position: relative;
+        display: inline-flex;
+        align-items: flex-end;
+        justify-content: center;
+        font-family: var(--display);
+        font-size: clamp(4rem, 15.5vw, 11.5rem);
+        font-weight: 800;
+        line-height: 0.76;
+        letter-spacing: 0.025em;
+        color: #f5f5f3;
+        transform-origin: center bottom;
+      }
+
+      .intro-char.is-space {
+        width: clamp(0.85rem, 2.8vw, 2.4rem);
+      }
+
+      .intro-char.is-pop {
+        opacity: 0;
+        transform: translate3d(0, 32px, 0) scale(0.3, 0.2);
+      }
+
+      .intro-char.is-pop.show {
+        animation: popJump 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @keyframes popJump {
+        0% {
+          opacity: 0;
+          transform: translate3d(0, 30px, 0) scale(0.35, 0.25);
+        }
+        42% {
+          opacity: 1;
+          transform: translate3d(0, -34px, 0) scale(0.92, 1.16);
+        }
+        72% {
+          opacity: 1;
+          transform: translate3d(0, 5px, 0) scale(1.14, 0.86);
+        }
+        100% {
+          opacity: 1;
+          transform: translate3d(0, 0, 0) scale(1, 1);
+        }
+      }
+
+      /* Lead "I" stem + glowing spinning dot resting flush on top with zero vertical gap */
+      .intro-i-wrap {
+        position: relative;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+      }
+
+      .intro-i-stem {
+        display: block;
+        line-height: 0.62;
+        will-change: transform, opacity;
+      }
+
+      .intro-glow-dot {
+        display: block;
+        margin-bottom: -0.02em;
+        width: clamp(14px, 2.2vw, 25px);
+        height: clamp(14px, 2.2vw, 25px);
+        border-radius: 4px;
+        background: #ff2a3c;
+        box-shadow:
+          0 0 22px rgba(255, 42, 60, 0.95),
+          0 0 54px rgba(225, 29, 46, 0.85),
+          0 0 8px #ffffff;
+        opacity: 0;
+        will-change: transform, opacity;
+      }
+
+      .intro-sub-tag {
+        margin-top: 1.65rem;
+        font-family: var(--mono);
+        font-size: clamp(0.75rem, 1.3vw, 0.95rem);
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: #e11d2e;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 0.6s ease, transform 0.6s var(--ease-cinema);
+      }
+
+      .intro-sub-tag.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .skip-intro-btn {
+        position: absolute;
+        right: 1.25rem;
+        bottom: max(1.25rem, env(safe-area-inset-bottom));
+        min-height: 44px;
+        padding: 0 0.95rem;
+        border: 1px solid rgba(245, 245, 243, 0.22);
+        background: rgba(5, 5, 5, 0.85);
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #a8a8a2;
+      }
+
+      .skip-intro-btn:hover {
+        border-color: var(--crimson);
+        color: #f5f5f3;
+      }
+
+      /* =====================================================================
+         Atmosphere: Data Streams, Film Grain, Vignette & Cursor Spotlight
+         ===================================================================== */
+      .film-grain {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        pointer-events: none;
+        opacity: 0.038;
+        mix-blend-mode: screen;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.55'/%3E%3C/svg%3E");
+        background-size: 220px 220px;
+      }
+
+      html[data-theme="light"] .film-grain {
+        mix-blend-mode: multiply;
+        opacity: 0.032;
+      }
+
+      .vignette {
+        position: fixed;
+        inset: 0;
+        z-index: 55;
+        pointer-events: none;
+        background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 55%, var(--vignette) 100%);
+        transition: background 0.75s ease;
+      }
+
+      .spotlight-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        pointer-events: none;
+      }
+
+      /* =====================================================================
+         Hanging Top-Right Lightbulb + Pull String (Physics Theme Toggle)
+         ===================================================================== */
+      .bulb-rig {
+        position: fixed;
+        top: 0;
+        right: clamp(0.75rem, 3vw, 2.5rem);
+        z-index: 90;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transform-origin: top center;
+        user-select: none;
+        touch-action: manipulation;
+      }
+
+      .bulb-button {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 10px 10px;
+        min-width: 48px;
+        min-height: 92px;
+        cursor: grab;
+      }
+
+      .bulb-button:active {
+        cursor: grabbing;
+      }
+
+      .bulb-cord {
+        width: 2px;
+        height: 46px;
+        background: var(--line-strong);
+        transition: height 0.16s ease-out, background 0.5s ease;
+      }
+
+      .bulb-socket {
+        width: 14px;
+        height: 9px;
+        border-radius: 2px 2px 0 0;
+        background: var(--muted);
+        border: 1px solid var(--line-strong);
+      }
+
+      .bulb-glass {
+        position: relative;
+        width: 26px;
+        height: 30px;
+        border-radius: 50% 50% 42% 42%;
+        border: 1.5px solid var(--line-strong);
+        background: rgba(245, 245, 243, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 0.45s ease,
+          box-shadow 0.45s ease,
+          border-color 0.45s ease;
+      }
+
+      .bulb-filament {
+        width: 8px;
+        height: 10px;
+        border-radius: 4px 4px 0 0;
+        border: 1.5px solid var(--crimson);
+        border-bottom: 0;
+        transition: border-color 0.35s ease;
+      }
+
+      html[data-theme="light"] .bulb-glass {
+        background: rgba(255, 224, 120, 0.92);
+        border-color: #d97706;
+        box-shadow:
+          0 0 22px rgba(251, 191, 36, 0.95),
+          0 0 58px rgba(251, 191, 36, 0.55);
+      }
+
+      html[data-theme="light"] .bulb-filament {
+        border-color: #ffffff;
+      }
+
+      .bulb-pull-chain {
+        width: 1.5px;
+        height: 22px;
+        background: repeating-linear-gradient(
+          to bottom,
+          var(--muted) 0 3px,
+          transparent 3px 5px
+        );
+      }
+
+      .bulb-pull-bead {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--crimson);
+        box-shadow: 0 0 10px rgba(225, 29, 46, 0.65);
+      }
+
+      .bulb-hint {
+        margin-top: 2px;
+        font-family: var(--mono);
+        font-size: 0.52rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        opacity: 0.85;
+      }
+
+      /* =====================================================================
+         Sticky Editorial Navigation
+         ===================================================================== */
+      .nav-bar {
+        position: fixed;
+        inset-inline: 0;
+        top: 0;
+        z-index: 50;
+        padding-top: env(safe-area-inset-top);
+        background: var(--nav-bg);
+        border-bottom: 1px solid transparent;
+        backdrop-filter: blur(12px);
+        transition: background 0.45s ease, border-color 0.45s ease;
+      }
+
+      .nav-bar.is-scrolled {
+        background: var(--nav-bg-scrolled);
+        border-bottom-color: var(--line);
+      }
+
+      .nav-inner {
+        height: 4rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-right: 4.5rem; /* Leave room for top-right hanging lightbulb */
+      }
+
+      .brand {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        gap: 0.625rem;
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .brand-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--crimson);
+      }
+
+      .nav-links {
+        display: none;
+        gap: 0.25rem;
+      }
+
+      .nav-links a {
+        position: relative;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0 0.75rem;
+        font-family: var(--mono);
+        font-size: 0.6875rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.is-active {
+        color: var(--fg);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: 6px;
+        height: 1.5px;
+        background: var(--crimson);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.45s var(--ease-cinema);
+      }
+
+      .nav-links a.is-active::after,
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
+
+      .scroll-rail {
+        height: 2px;
+        width: 100%;
+        background: var(--crimson);
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line-strong);
+      }
+
+      @media (min-width: 768px) {
+        .nav-links {
+          display: flex;
+        }
+        .menu-btn {
+          display: none;
+        }
+      }
+
+      .mobile-drawer {
+        position: fixed;
+        inset: 0;
+        z-index: 45;
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 5.5rem 1.25rem max(2rem, env(safe-area-inset-bottom));
+        background: var(--bg);
+        backdrop-filter: blur(14px);
+      }
+
+      .mobile-drawer.is-open {
+        display: flex;
+      }
+
+      .mobile-drawer a {
+        min-height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+
+      /* =====================================================================
+         Hero: Frosted-Glass "PORTFOLIO" Behind Foreground Cutout Portrait
+         ===================================================================== */
+      .hero {
+        position: relative;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 4.8rem 0 1.5rem;
+        overflow: hidden;
+      }
+
+      .hero-aura {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse 58% 52% at 50% 48%,
+          rgba(225, 29, 46, 0.2) 0%,
+          rgba(225, 29, 46, 0.05) 45%,
+          transparent 75%
+        );
+      }
+
+      .hero-meta-top,
+      .hero-meta-bottom {
+        position: relative;
+        z-index: 25;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .hero-meta-bottom {
+        border-top: 1px solid var(--line);
+        padding-top: 1rem;
+      }
+
+      .hero-stage {
+        position: relative;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        text-align: center;
+        padding-top: 2rem;
+        opacity: 0;
+        transform: translate3d(0, 26px, 0);
+        transition:
+          opacity 1.45s var(--ease-cinema),
+          transform 1.45s var(--ease-cinema);
+      }
+
+      body.intro-ready .hero-stage {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+
+      /* Layer 0 (Background Grid): shows cleanly behind frosted PORTFOLIO */
+      .hero-grid-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background-image:
+          linear-gradient(to right, var(--line) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+        background-size: 48px 48px;
+        -webkit-mask-image: radial-gradient(ellipse 75% 68% at 50% 48%, #000 30%, transparent 92%);
+        mask-image: radial-gradient(ellipse 75% 68% at 50% 48%, #000 30%, transparent 92%);
+      }
+
+      /* Layer 1 (Background): Unboxed Frosted-Glass PORTFOLIO */
+      .frosted-wordmark-wrap {
+        position: absolute;
+        inset: 0;
+        z-index: 6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        padding-bottom: 6vh;
+      }
+
+      .frosted-portfolio {
+        display: inline-flex;
+        gap: clamp(0.12rem, 0.55vw, 0.42rem);
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .frosted-portfolio span {
+        display: inline-block;
+        padding: 0 0.02em;
+        font-family: var(--display);
+        font-size: clamp(3.6rem, 16.8vw, 14.2rem);
+        font-weight: 800;
+        line-height: 0.86;
+        letter-spacing: -0.02em;
+        color: transparent;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.42) 0%,
+          rgba(245, 245, 243, 0.16) 55%,
+          rgba(225, 29, 46, 0.18) 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-stroke: 1.5px var(--glass-stroke);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.28));
+      }
+
+      html[data-theme="light"] .frosted-portfolio span {
+        background: linear-gradient(
+          180deg,
+          rgba(17, 17, 19, 0.28) 0%,
+          rgba(17, 17, 19, 0.12) 60%,
+          rgba(209, 20, 38, 0.2) 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+
+      /* Desktop flank telemetry filling hero negative space */
+      .hero-flank {
+        display: none;
+        position: absolute;
+        bottom: 6.5rem;
+        z-index: 18;
+        max-width: 15.5rem;
+        font-family: var(--mono);
+        font-size: 0.625rem;
+        line-height: 1.75;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        pointer-events: none;
+      }
+
+      .hero-flank-left {
+        left: 2.5rem;
+        text-align: left;
+        border-left: 2px solid var(--crimson);
+        padding-left: 0.85rem;
+      }
+
+      .hero-flank-right {
+        right: 2.5rem;
+        text-align: right;
+        border-right: 2px solid var(--line-strong);
+        padding-right: 0.85rem;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-flank {
+          display: block;
+        }
+      }
+
+      .focus-grid {
+        margin-top: 4.5rem;
+        display: grid;
+        gap: 2.5rem 3rem;
+        grid-template-columns: 1fr;
+      }
+
+      @media (min-width: 768px) {
+        .focus-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .focus-card {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      /* Layer 2 (Foreground): Real Cutout Portrait + Scroll Grain Dissolve */
+      .hero-portrait-fg {
+        position: relative;
+        z-index: 14;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        width: min(94vw, 620px);
+        height: min(72dvh, 660px);
+        pointer-events: none;
+        opacity: 0;
+        transform: translate3d(0, 48px, 0) scale(0.96);
+        transition:
+          opacity 1.25s var(--ease-cinema),
+          transform 1.35s var(--ease-cinema);
+      }
+
+      body.intro-ready .hero-portrait-fg {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+
+      .hero-portrait-img {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: bottom center;
+        filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.65));
+        -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+        mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+        transition: opacity 0.12s linear;
+      }
+
+      /* Layer 3 (Front Caption & Actions — open & borderless) */
+      .hero-front-caption {
+        position: relative;
+        z-index: 22;
+        margin-top: -2.4rem;
+        margin-bottom: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        border: 0;
+        background: transparent;
+      }
+
+      .btn {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0 1.25rem;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        transition:
+          background 0.35s ease,
+          border-color 0.35s ease,
+          transform 0.4s var(--ease-cinema);
+      }
+
+      .btn-primary {
+        background: var(--crimson);
+        color: #f5f5f3;
+      }
+
+      .btn-primary:hover {
+        background: var(--crimson-bright);
+        transform: translateY(-2px);
+      }
+
+      .btn-ghost {
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--crimson);
+        transform: translateY(-2px);
+      }
+
+      /* =====================================================================
+         Scroll Reveals & Content Sections
+         ===================================================================== */
+      .cinema-reveal {
+        opacity: 0;
+        transform: translate3d(0, 32px, 0);
+        transition:
+          opacity 1.15s var(--ease-cinema),
+          transform 1.15s var(--ease-cinema);
+        transition-delay: var(--delay, 0s);
+      }
+
+      .cinema-reveal.is-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+
+      .section-block {
+        position: relative;
+        z-index: 12;
+        scroll-margin-top: 4rem;
+        border-top: 1px solid var(--line);
+        padding: clamp(4.5rem, 9vw, 8rem) 0;
+        transition: background 0.75s var(--ease-cinema);
+      }
+
+      .section-surface {
+        background: var(--surface);
+      }
+
+      .section-deep {
+        background: var(--bg);
+      }
+
+      .split-head {
+        display: grid;
+        gap: 2.5rem;
+        padding-bottom: 3.5rem;
+      }
+
+      @media (min-width: 1024px) {
+        .split-head {
+          grid-template-columns: 5fr 7fr;
+          align-items: end;
+          gap: 4rem;
+        }
+      }
+
+      .metrics-strip {
+        margin-top: 2.5rem;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem 2.5rem;
+      }
+
+      @media (min-width: 1024px) {
+        .metrics-strip {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .metric-cell {
+        padding: 0;
+      }
+
+      .filter-bar {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .filter-pill {
+        min-height: 44px;
+        flex-shrink: 0;
+        padding: 0 1rem;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-family: var(--mono);
+        font-size: 0.6875rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .filter-pill.is-active {
+        background: var(--crimson);
+        border-color: var(--crimson);
+        color: #f5f5f3;
+      }
+
+      .skill-grid {
+        margin-top: 2rem;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.65rem;
+      }
+
+      @media (min-width: 640px) {
+        .skill-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .skill-grid {
+          grid-template-columns: repeat(5, 1fr);
+        }
+      }
+
+      .skill-pill {
+        min-height: 78px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.9rem;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        text-align: left;
+        transition: border-color 0.35s ease, background 0.35s ease, transform 0.45s var(--ease-cinema);
+      }
+
+      .skill-pill:hover,
+      .skill-pill.is-active {
+        border-color: var(--crimson);
+        background: rgba(225, 29, 46, 0.1);
+        transform: translateY(-3px);
+      }
+
+      /* Capabilities Accordion */
+      .cap-row {
+        border-bottom: 1px solid var(--line);
+        transition: background 0.35s ease, transform 0.25s ease-out;
+        transform-style: preserve-3d;
+      }
+
+      .cap-trigger {
+        width: 100%;
+        min-height: 84px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.6rem 0.5rem;
+        text-align: left;
+      }
+
+      .cap-icon {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line-strong);
+        font-family: var(--mono);
+        transition: transform 0.45s var(--ease-cinema), background 0.35s ease;
+      }
+
+      .cap-row.is-open .cap-icon {
+        transform: rotate(45deg);
+        background: var(--crimson);
+        border-color: var(--crimson);
+        color: #f5f5f3;
+      }
+
+      .cap-panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.55s var(--ease-cinema);
+      }
+
+      .cap-row.is-open .cap-panel {
+        grid-template-rows: 1fr;
+      }
+
+      .cap-panel-inner {
+        overflow: hidden;
+      }
+
+      /* Case Studies & 3D Solar Shadow Break */
+      .case-grid {
+        margin-top: 3.5rem;
+        display: grid;
+        gap: 4.25rem;
+      }
+
+      .case-card {
+        display: grid;
+        gap: 2rem;
+        padding-bottom: 3.25rem;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .case-card:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      @media (min-width: 1024px) {
+        .case-card {
+          grid-template-columns: 7fr 5fr;
+          align-items: center;
+          gap: 3rem;
+        }
+        .case-card.is-reversed .case-visual {
+          order: 2;
+        }
+        .case-card.is-reversed .case-body {
+          order: 1;
+        }
+      }
+
+      .mockup {
+        aspect-ratio: 16 / 10;
+        border: 1px solid var(--line);
+        background: #070708;
+        overflow: hidden;
+        transition: transform 0.7s var(--ease-cinema), border-color 0.4s ease;
+      }
+
+      .case-card:hover .mockup {
+        transform: scale(1.015);
+        border-color: rgba(225, 29, 46, 0.5);
+      }
+
+      .solar-break {
+        position: relative;
+        margin: 4.5rem 0;
+        padding: clamp(4rem, 9vw, 6.5rem) 1.25rem;
+        border: 1px solid var(--line-strong);
+        background: var(--elevated);
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .solar-monolith {
+        position: relative;
+        display: inline-block;
+        perspective: 900px;
+      }
+
+      .solar-shadow {
+        position: absolute;
+        inset: 0;
+        color: rgba(225, 29, 46, 0.34);
+        filter: blur(2.5px);
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 0.26rem 0.58rem;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        font-family: var(--mono);
+        font-size: 0.625rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .contact-grid {
+        display: grid;
+        gap: 2.5rem;
+      }
+
+      @media (min-width: 1024px) {
+        .contact-grid {
+          grid-template-columns: 7fr 5fr;
+          gap: 3rem;
+        }
+      }
+
+      .copy-btn {
+        min-height: 56px;
+        display: inline-flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0 1.25rem;
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        font-family: var(--mono);
+        font-size: 0.82rem;
+      }
+
+      @media (min-width: 640px) {
+        .copy-btn {
+          width: auto;
+          min-width: 320px;
+        }
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: max(1.5rem, env(safe-area-inset-bottom));
+        z-index: 95;
+        transform: translate(-50%, 16px);
+        opacity: 0;
+        pointer-events: none;
+        padding: 0.75rem 1.25rem;
+        border: 1px solid var(--crimson);
+        background: var(--elevated);
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        transition: opacity 0.35s ease, transform 0.35s var(--ease-cinema);
+      }
+
+      .toast.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .cinema-reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Pure Black Cartoon-Physics Opening Curtain -->
+    <div id="intro-curtain" class="intro-curtain" role="dialog" aria-modal="true" aria-label="Intro sequence">
+      <div id="intro-flip-card" class="intro-flip-card">
+        <div class="intro-face">
+          <div id="intro-name-row" class="intro-name-row" aria-label="ABHIJITH S S"></div>
+          <p id="intro-sub-tag" class="intro-sub-tag">CSE (AI &amp; ML) // AI ARCHITECT</p>
+        </div>
+        <div class="intro-face intro-face-back" aria-hidden="true">
+          <div class="frosted-portfolio">
+            <span>P</span><span>O</span><span>R</span><span>T</span><span>F</span><span>O</span><span>L</span><span>I</span><span>O</span>
+          </div>
+        </div>
+      </div>
+      <button id="skip-intro" type="button" class="skip-intro-btn">Skip →</button>
+    </div>
+
+    <!-- Ambient AI Data Streams, Embers, Grain, Spotlight -->
+    <canvas
+      id="ai-stream-canvas"
+      aria-hidden="true"
+      style="position:fixed;inset:0;z-index:5;width:100%;height:100%;pointer-events:none;opacity:0.42"
+    ></canvas>
+    <canvas
+      id="ember-canvas"
+      aria-hidden="true"
+      style="position:fixed;inset:0;z-index:24;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen"
+    ></canvas>
+    <div class="film-grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div id="spotlight" class="spotlight-layer" aria-hidden="true"></div>
+
+    <!-- Top-Right Hanging Lightbulb with Physics Pull-String -->
+    <div id="bulb-rig" class="bulb-rig">
+      <button
+        id="bulb-toggle"
+        type="button"
+        class="bulb-button"
+        aria-label="Pull lightbulb string to toggle light and dark theme"
+        title="Pull string to toggle theme"
+      >
+        <span id="bulb-cord" class="bulb-cord"></span>
+        <span class="bulb-socket"></span>
+        <span class="bulb-glass">
+          <span class="bulb-filament"></span>
+        </span>
+        <span class="bulb-pull-chain"></span>
+        <span class="bulb-pull-bead"></span>
+        <span id="bulb-hint" class="bulb-hint">PULL</span>
+      </button>
+    </div>
+
+    <!-- Sticky Editorial Navigation -->
+    <header id="nav-bar" class="nav-bar">
+      <div class="container nav-inner">
+        <a href="#cover" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>ABHIJITH.S.S</span>
+        </a>
+        <nav class="nav-links" aria-label="Portfolio sections">
+          <a href="#cover" data-nav="cover" class="is-active"><span style="color:var(--crimson)">01</span> Cover</a>
+          <a href="#intro" data-nav="intro"><span style="color:var(--crimson)">02</span> Intro</a>
+          <a href="#capabilities" data-nav="capabilities"><span style="color:var(--crimson)">03</span> Capabilities</a>
+          <a href="#work" data-nav="work"><span style="color:var(--crimson)">04</span> Showcase</a>
+          <a href="#contact" data-nav="contact"><span style="color:var(--crimson)">05</span> Contact</a>
+        </nav>
+        <button id="menu-btn" type="button" class="menu-btn" aria-expanded="false" aria-label="Open menu">☰</button>
+      </div>
+      <div id="scroll-rail" class="scroll-rail" aria-hidden="true"></div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu">
+      <div>
+        <a href="#cover"><span class="font-display" style="font-size:2.3rem">01 COVER</span><span>→</span></a>
+        <a href="#intro"><span class="font-display" style="font-size:2.3rem">02 INTRO</span><span>→</span></a>
+        <a href="#capabilities"><span class="font-display" style="font-size:2.3rem">03 CAPABILITIES</span><span>→</span></a>
+        <a href="#work"><span class="font-display" style="font-size:2.3rem">04 SHOWCASE</span><span>→</span></a>
+        <a href="#contact"><span class="font-display" style="font-size:2.3rem">05 CONTACT</span><span>→</span></a>
+      </div>
+      <p class="font-mono" style="font-size:.75rem;color:var(--muted)">abhijithss0666@gmail.com</p>
+    </div>
+
+    <main>
+      <!-- =================================================================
+           01: FOREGROUND CUTOUT PORTRAIT + FROSTED-GLASS "PORTFOLIO" BEHIND
+           ================================================================= -->
+      <section id="cover" class="hero">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="hero-aura" aria-hidden="true"></div>
+
+        <div class="hero-flank hero-flank-left" aria-hidden="true">
+          <p style="color:var(--crimson);margin-bottom:.35rem">● CORE PIPELINE</p>
+          <p>PYTORCH · TRANSFORMERS</p>
+          <p>HYBRID RAG · VECTOR DBS</p>
+          <p>OPENCV · FASTAPI</p>
+        </div>
+
+        <div class="hero-flank hero-flank-right" aria-hidden="true">
+          <p style="color:var(--fg);margin-bottom:.35rem">B.TECH CSE (AI &amp; ML)</p>
+          <p>NEURAL ARCHITECTURES</p>
+          <p>EVALUATION &amp; GROUNDING</p>
+          <p style="color:var(--crimson)">OPEN FOR ROLES 2027</p>
+        </div>
+
+        <div class="container hero-meta-top">
+          <span>
+            <span style="display:inline-block;width:6px;height:6px;border-radius:999px;background:var(--crimson);margin-right:8px"></span>
+            ISSUE 01 // 2027
+          </span>
+          <span>KOLLENCODE, KANYAKUMARI · TAMIL NADU</span>
+        </div>
+
+        <div class="container hero-stage">
+          <!-- Semi-Transparent Frosted-Glass PORTFOLIO Behind Cutout -->
+          <div id="frosted-wrap" class="frosted-wordmark-wrap" aria-hidden="true">
+            <div class="frosted-portfolio" role="presentation">
+              <span>P</span><span>O</span><span>R</span><span>T</span><span>F</span><span>O</span><span>L</span><span>I</span><span>O</span>
+            </div>
+          </div>
+
+          <!-- Real Cutout Portrait in Foreground + Scroll Grain Dissolve -->
+          <div id="hero-portrait-fg" class="hero-portrait-fg">
+            <img
+              id="portrait-img"
+              src="portrait-cutout.png"
+              alt="Abhijith.S.S — CSE (AI & ML) portrait"
+              class="hero-portrait-img"
+            />
+            <canvas
+              id="portrait-grain-canvas"
+              aria-hidden="true"
+              style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"
+            ></canvas>
+          </div>
+
+          <!-- Front Editorial Caption -->
+          <div id="hero-caption" class="hero-front-caption">
+            <p class="eyebrow">ABHIJITH.S.S · CSE (AI &amp; ML)</p>
+            <p style="margin-top:.5rem;max-width:30rem;font-size:.92rem;line-height:1.55;color:var(--muted)">
+              Neural modeling, retrieval-augmented generation, and deterministic AI engineering.
+            </p>
+            <div style="margin-top:1rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.65rem">
+              <a href="#intro" class="btn btn-primary">Explore Profile ↓</a>
+              <a href="#work" class="btn btn-ghost">AI Showcase ↘</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="container hero-meta-bottom">
+          <span>Scroll To Dissolve Portrait</span>
+          <a href="#intro" style="color:var(--crimson)">↓ 02 / CSE (AI &amp; ML)</a>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           02: CSE (AI & ML) INTRO & SKILL MATRIX
+           ================================================================= -->
+      <section id="intro" class="section-block section-surface">
+        <div class="container">
+          <div class="split-head cinema-reveal">
+            <div>
+              <p class="eyebrow">02 / CSE (AI &amp; ML) PROFILE</p>
+              <h2 class="display-chapter" style="margin-top:.75rem">Intelligence First</h2>
+              <div style="width:4rem;height:2px;background:var(--crimson);margin-top:1.25rem"></div>
+            </div>
+            <div>
+              <p style="font-size:clamp(1.2rem,2.4vw,1.72rem);line-height:1.3">
+                I specialize in Computer Science &amp; Engineering with a focus on Artificial Intelligence and Machine Learning—turning mathematical models into dependable, real-world systems.
+              </p>
+              <p style="margin-top:1rem;color:var(--muted);line-height:1.68">
+                From PyTorch neural architectures and classical ML pipelines to retrieval-augmented generation (RAG) and model evaluation, my work centers on accuracy, grounding, and reproducible experimentation.
+              </p>
+            </div>
+          </div>
+
+          <div class="metrics-strip cinema-reveal" style="--delay:.12s">
+            <div class="metric-cell">
+              <p class="eyebrow">Branch</p>
+              <p class="font-display" style="margin-top:.4rem;font-size:1.6rem;font-weight:600;text-transform:uppercase">CSE (AI &amp; ML)</p>
+            </div>
+            <div class="metric-cell">
+              <p class="eyebrow">Base</p>
+              <p class="font-display" style="margin-top:.4rem;font-size:1.45rem;font-weight:600;text-transform:uppercase">Kollencode, Kanyakumari, Tamil Nadu</p>
+            </div>
+            <div class="metric-cell">
+              <p class="eyebrow">Focus</p>
+              <p class="font-display" style="margin-top:.4rem;font-size:1.6rem;font-weight:600;text-transform:uppercase">Deep Learning &amp; RAG</p>
+            </div>
+            <div class="metric-cell">
+              <p class="eyebrow">Availability</p>
+              <p class="font-display" style="margin-top:.4rem;font-size:1.6rem;font-weight:600;text-transform:uppercase">AI / ML Roles 2027</p>
+            </div>
+          </div>
+
+          <!-- Academic & Research Focus Cards -->
+          <div class="focus-grid cinema-reveal" style="--delay:.15s">
+            <div class="focus-card">
+              <div>
+                <p class="eyebrow">01 / FOUNDATIONS</p>
+                <h3 class="font-display" style="margin-top:.45rem;font-size:1.85rem;text-transform:uppercase">Deep Learning &amp; Math</h3>
+                <p style="margin-top:.5rem;font-size:.875rem;line-height:1.6;color:var(--muted)">
+                  Backpropagation, optimization dynamics, linear algebra, probability, and transformer attention mechanisms implemented in PyTorch.
+                </p>
+              </div>
+              <span class="font-mono" style="font-size:.625rem;letter-spacing:.16em;color:var(--dim);text-transform:uppercase">PyTorch · NumPy · Calculus</span>
+            </div>
+
+            <div class="focus-card">
+              <div>
+                <p class="eyebrow">02 / APPLIED NLP</p>
+                <h3 class="font-display" style="margin-top:.45rem;font-size:1.85rem;text-transform:uppercase">Grounded RAG Systems</h3>
+                <p style="margin-top:.5rem;font-size:.875rem;line-height:1.6;color:var(--muted)">
+                  Hybrid lexical + dense vector retrieval, semantic chunking, re-ranking, and citation-verified LLM outputs with evaluation harnesses.
+                </p>
+              </div>
+              <span class="font-mono" style="font-size:.625rem;letter-spacing:.16em;color:var(--dim);text-transform:uppercase">RAG · pgvector · Evals</span>
+            </div>
+
+            <div class="focus-card">
+              <div>
+                <p class="eyebrow">03 / DEPLOYMENT</p>
+                <h3 class="font-display" style="margin-top:.45rem;font-size:1.85rem;text-transform:uppercase">Vision &amp; Inference Ops</h3>
+                <p style="margin-top:.5rem;font-size:.875rem;line-height:1.6;color:var(--muted)">
+                  Real-time computer vision preprocessing with OpenCV, containerized model serving via FastAPI, and reproducible Docker workflows.
+                </p>
+              </div>
+              <span class="font-mono" style="font-size:.625rem;letter-spacing:.16em;color:var(--dim);text-transform:uppercase">OpenCV · FastAPI · Docker</span>
+            </div>
+          </div>
+
+          <div class="cinema-reveal" style="margin-top:5rem;--delay:.18s">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem">
+              <div>
+                <p class="eyebrow">SKILL MATRIX</p>
+                <h3 class="font-display" style="font-size:2.6rem;text-transform:uppercase;margin-top:.35rem">AI &amp; ML Stack</h3>
+              </div>
+              <div id="skill-filters" class="filter-bar" role="tablist" aria-label="Filter skills"></div>
+            </div>
+
+            <div id="skill-grid" class="skill-grid"></div>
+            <div id="skill-inspector" style="margin-top:1.75rem;padding:1.25rem 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;align-items:center"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           03: CORE CAPABILITIES
+           ================================================================= -->
+      <section id="capabilities" class="section-block section-deep">
+        <div class="container">
+          <div class="cinema-reveal" style="padding-bottom:2rem;border-bottom:1px solid var(--line-strong);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem">
+            <div>
+              <p class="eyebrow">03 / CORE CAPABILITIES</p>
+              <h2 class="display-chapter" style="margin-top:.75rem">Capabilities</h2>
+            </div>
+            <p style="max-width:24rem;font-size:.875rem;line-height:1.6;color:var(--muted)">
+              Numbered AI &amp; ML engineering disciplines with slow-motion expansion and cursor-receptive tilt.
+            </p>
+          </div>
+          <div id="cap-list" class="cinema-reveal" style="--delay:.12s"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           03.5: 50-BLOCK BREAKOUT SEQUENCE -> REVEALS "ENGINEER"
+           ================================================================= -->
+      <section id="breakout-interlude" class="section-block section-deep" style="padding:clamp(3.5rem,7vw,5.5rem) 0">
+        <div class="container">
+          <div class="cinema-reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1.75rem">
+            <div>
+              <p class="eyebrow">03.5 / BREAKOUT SEQUENCE</p>
+              <h2 class="font-display" style="font-size:clamp(2rem,5vw,3.4rem);text-transform:uppercase;margin-top:.4rem">Deconstruct To Reveal</h2>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.75rem">
+              <label for="ball-speed" style="display:inline-flex;align-items:center;gap:.65rem;min-height:44px;padding:0 .9rem;border:1px solid var(--line-strong);background:var(--surface);font-family:var(--mono);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">
+                <span>Ball Speed</span>
+                <input id="ball-speed" type="range" min="0.5" max="2.5" step="0.1" value="1.0" style="width:96px;accent-color:var(--crimson);cursor:pointer" />
+                <span id="ball-speed-val" style="color:var(--fg);min-width:2.4rem;text-align:right">1.0×</span>
+              </label>
+              <button id="breakout-replay" type="button" class="btn btn-ghost" style="font-size:.65rem;padding:0 1rem">Replay ↻</button>
+            </div>
+          </div>
+
+          <div class="cinema-reveal" style="position:relative;border:1px solid var(--line-strong);background:#060607;overflow:hidden">
+            <canvas
+              id="breakout-canvas"
+              aria-label="Breakout game animation on a fifty-block grid revealing the word Engineer"
+              style="position:relative;z-index:2;display:block;width:100%;height:clamp(380px,54dvh,470px);touch-action:pan-y"
+            ></canvas>
+            <div style="position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:.65rem 1rem;border-top:1px solid rgba(245,245,243,.12);background:rgba(5,5,5,.92);font-family:var(--mono);font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;color:#a8a8a2">
+              <span id="breakout-status">50-BLOCK GRID // 0 / 8 LETTERS REVEALED</span>
+              <span style="color:#e11d2e">● PHYSICS + POINTER</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           04: SELECTED AI & ML WORK + 3D SOLAR SHADOW BREAK
+           ================================================================= -->
+      <section id="work" class="section-block section-surface">
+        <div class="container">
+          <div class="cinema-reveal" style="padding-bottom:2rem;border-bottom:1px solid var(--line-strong);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem">
+            <div>
+              <p class="eyebrow">04 / FEATURED AI &amp; ML SHOWCASE</p>
+              <h2 class="display-chapter" style="margin-top:.75rem">Selected Work</h2>
+            </div>
+            <p style="max-width:26rem;font-size:.875rem;line-height:1.6;color:var(--muted)">
+              Asymmetric case-study frames documenting active RAG engines, evaluation harnesses, and computer vision pipelines.
+            </p>
+          </div>
+
+          <div id="case-top" class="case-grid"></div>
+
+          <!-- 3D Solar Shadow Break -->
+          <div id="solar-break" class="solar-break cinema-reveal">
+            <p id="solar-meta" class="eyebrow" style="color:var(--muted);margin-bottom:1.25rem">SOLAR SHADOW ENGINE // AZIMUTH 135°</p>
+            <div class="solar-monolith">
+              <div id="solar-shadow" class="font-display solar-shadow" style="font-size:clamp(2.6rem,9vw,6.4rem);font-weight:800;line-height:.88" aria-hidden="true">ARCHITECTED TO SHIP</div>
+              <h3 id="solar-title" class="font-display" style="position:relative;font-size:clamp(2.6rem,9vw,6.4rem);font-weight:800;line-height:.88">ARCHITECTED TO SHIP</h3>
+            </div>
+            <p id="solar-hint" class="font-mono" style="margin-top:1.25rem;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)">
+              Move cursor to cast real-time 3D directional shadow
+            </p>
+          </div>
+
+          <div id="case-bottom" class="case-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================
+         05: CONTACT & FOOTER
+         ================================================================= -->
+    <footer id="contact" class="section-block section-deep" style="padding-bottom:max(2rem,env(safe-area-inset-bottom))">
+      <div class="container">
+        <div class="contact-grid cinema-reveal">
+          <div>
+            <p class="eyebrow">05 / INITIATE CONTACT</p>
+            <h2 class="display-chapter" style="margin-top:.75rem">Let's Build Intelligent Systems</h2>
+            <p style="margin-top:1.25rem;max-width:34rem;font-size:.95rem;line-height:1.65;color:var(--muted)">
+              Open to AI &amp; ML internships, research collaborations, and applied machine learning engineering projects. Reach out directly.
+            </p>
+            <div style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:.75rem">
+              <button id="copy-email" type="button" class="copy-btn">
+                <span>abhijithss0666@gmail.com</span>
+                <span id="copy-status" style="color:var(--crimson);font-size:.65rem;letter-spacing:.18em;text-transform:uppercase">Copy</span>
+              </button>
+              <a href="mailto:abhijithss0666@gmail.com" class="btn btn-primary" style="min-height:56px;padding:0 1.5rem">Send Email</a>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;justify-content:space-between;padding:1.75rem;border:1px solid var(--line);background:var(--surface)">
+            <div>
+              <div class="font-mono" style="display:flex;justify-content:space-between;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase">
+                <span style="color:var(--crimson)">● Status: Available</span>
+                <span style="color:var(--dim)">IST (UTC+5:30)</span>
+              </div>
+              <p class="font-display" style="margin-top:1.25rem;font-size:2rem;font-weight:700;text-transform:uppercase">Open for AI / ML Roles</p>
+              <p style="margin-top:.5rem;font-size:.875rem;line-height:1.6;color:var(--muted)">
+                B.Tech CSE (AI &amp; ML) — available for ML research, LLM/RAG pipelines, and applied AI engineering.
+              </p>
+            </div>
+            <p class="font-mono" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted)">
+              Kollencode, Kanyakumari, Tamil Nadu · Replies within 24–48 hrs
+            </p>
+          </div>
+        </div>
+
+        <div style="margin-top:4rem;padding-top:1.5rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-family:var(--mono);font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)">
+          <span>© 2027 Abhijith.S.S — CSE (AI &amp; ML)</span>
+          <a href="#cover" style="min-height:44px;display:inline-flex;align-items:center;color:var(--muted)">Back To Top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">✓ Email copied to clipboard</div>
+
+    <script>
+      (() => {
+        "use strict";
+
+        const isTouchOrMobile = () =>
+          window.matchMedia("(max-width: 767px)").matches ||
+          window.matchMedia("(pointer: coarse)").matches;
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        // -------------------------------------------------------------------
+        // 1. Cartoon Physics Intro:
+        //    "I" drops & bounces -> Glowing dot settles flush on "I" ->
+        //    "ABHIJITH." pops in with slow cartoon jumps -> 1s pause ->
+        //    3D flip reveals frosted "PORTFOLIO" -> smooth fade + upward float
+        // -------------------------------------------------------------------
+        const curtain = document.getElementById("intro-curtain");
+        const flipCard = document.getElementById("intro-flip-card");
+        const nameRow = document.getElementById("intro-name-row");
+        const subTag = document.getElementById("intro-sub-tag");
+        const skipIntroBtn = document.getElementById("skip-intro");
+
+        const TARGET_NAME = "ABHIJITH S S";
+        const ANCHOR_I_INDEX = 3; // The first 'I' in ABHIJITH S S
+        const charEls = [];
+
+        TARGET_NAME.split("").forEach((ch, idx) => {
+          if (ch === " ") {
+            const sp = document.createElement("span");
+            sp.className = "intro-char is-space";
+            nameRow.appendChild(sp);
+            charEls.push(null);
+            return;
+          }
+          if (idx === ANCHOR_I_INDEX) {
+            const wrap = document.createElement("span");
+            wrap.className = "intro-char intro-i-wrap";
+            wrap.innerHTML =
+              '<span id="intro-dot" class="intro-glow-dot"></span>' +
+              '<span id="intro-i-stem" class="intro-i-stem">ı</span>';
+            nameRow.appendChild(wrap);
+            charEls.push(wrap);
+            return;
+          }
+          const span = document.createElement("span");
+          span.className = "intro-char is-pop";
+          span.textContent = ch;
+          nameRow.appendChild(span);
+          charEls.push(span);
+        });
+
+        let introFinished = false;
+        const finishIntro = () => {
+          if (introFinished) return;
+          introFinished = true;
+          document.body.classList.add("intro-ready");
+          curtain.classList.add("is-done");
+          window.setTimeout(() => {
+            curtain.style.display = "none";
+          }, 1400);
+        };
+
+        skipIntroBtn.addEventListener("click", finishIntro);
+
+        if (prefersReduced || window.location.search.includes("skip=1")) {
+          finishIntro();
+        } else {
+          const stem = document.getElementById("intro-i-stem");
+          const dot = document.getElementById("intro-dot");
+
+          // Phase A: Slow cartoonish physics drop + bounce + squash-and-stretch for "I"
+          let iy = -window.innerHeight * 0.52;
+          let ivy = 0;
+          const gravity = 0.44;
+          let bounces = 0;
+          let squash = 0;
+          let phase = "drop_i";
+          let lastTs = performance.now();
+
+          // Phase B: Glowing dot falls & spins onto top of "I" with zero vertical gap
+          let dy = -window.innerHeight * 0.48;
+          let dvy = 0;
+          let dRot = 0;
+          let dBounces = 0;
+
+          const runIntroPhysics = (now) => {
+            if (introFinished) return;
+            const dt = Math.min(2.2, Math.max(0.4, (now - lastTs) / 16.667));
+            lastTs = now;
+
+            if (phase === "drop_i") {
+              ivy += gravity * dt;
+              iy += ivy * dt;
+              if (iy >= 0) {
+                iy = 0;
+                if (Math.abs(ivy) > 2.6 && bounces < 3) {
+                  ivy = -ivy * 0.46;
+                  squash = Math.min(0.32, Math.abs(ivy) * 0.026);
+                  bounces += 1;
+                } else {
+                  ivy = 0;
+                  squash = 0;
+                  phase = "drop_dot";
+                  dot.style.opacity = "1";
+                }
+              }
+              squash *= Math.pow(0.84, dt);
+              const sx = 1 + squash;
+              const sy = 1 - squash * 0.76;
+              stem.style.transform = `translate3d(0, ${iy.toFixed(1)}px, 0) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+              requestAnimationFrame(runIntroPhysics);
+              return;
+            }
+
+            if (phase === "drop_dot") {
+              dvy += 0.48 * dt;
+              dy += dvy * dt;
+              dRot += 14 * dt;
+              if (dy >= 0) {
+                dy = 0;
+                if (Math.abs(dvy) > 2.2 && dBounces < 2) {
+                  dvy = -dvy * 0.38;
+                  dBounces += 1;
+                } else {
+                  dvy = 0;
+                  dRot = Math.round(dRot / 360) * 360;
+                  phase = "pop_letters";
+                  dot.style.transform = `translate3d(0, 0, 0) rotate(${dRot}deg)`;
+
+                  // Sequentially pop remaining letters to spell "ABHIJITH S S" with slow cartoon jumps
+                  const order = [2, 4, 1, 5, 0, 6, 7, 9, 11];
+                  order.forEach((charIdx, step) => {
+                    const el = charEls[charIdx];
+                    if (!el) return;
+                    window.setTimeout(() => {
+                      el.classList.add("show");
+                    }, step * 135);
+                  });
+
+                  const spellDoneMs = (order.length - 1) * 135 + 780;
+                  window.setTimeout(() => subTag.classList.add("show"), spellDoneMs - 200);
+
+                  // Deliberate 1-second pause, then 3D flip reveal of "PORTFOLIO" behind
+                  window.setTimeout(() => {
+                    if (!introFinished) flipCard.classList.add("is-flipped");
+                  }, spellDoneMs + 1000);
+
+                  // Smooth fade + upward float into main portfolio landing page
+                  window.setTimeout(finishIntro, spellDoneMs + 1000 + 1450);
+                  return;
+                }
+              }
+              dot.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) rotate(${dRot.toFixed(1)}deg)`;
+              requestAnimationFrame(runIntroPhysics);
+            }
+          };
+
+          requestAnimationFrame(runIntroPhysics);
+        }
+
+        // -------------------------------------------------------------------
+        // 2. Top-Right Hanging Lightbulb with Pendulum Physics & Theme Toggle
+        // -------------------------------------------------------------------
+        const bulbRig = document.getElementById("bulb-rig");
+        const bulbBtn = document.getElementById("bulb-toggle");
+        const bulbCord = document.getElementById("bulb-cord");
+        const bulbHint = document.getElementById("bulb-hint");
+
+        let bulbAngle = 0;
+        let bulbAngVel = 0;
+        let cordExtra = 0;
+        let cordVel = 0;
+
+        const tickBulb = () => {
+          // Spring pendulum physics
+          const k = 0.045;
+          const damp = 0.93;
+          bulbAngVel += -k * bulbAngle;
+          bulbAngVel *= damp;
+          bulbAngle += bulbAngVel;
+
+          cordVel += -0.18 * cordExtra;
+          cordVel *= 0.8;
+          cordExtra += cordVel;
+
+          bulbRig.style.transform = `rotate(${bulbAngle.toFixed(2)}deg)`;
+          bulbCord.style.height = `${Math.max(36, 46 + cordExtra).toFixed(1)}px`;
+          requestAnimationFrame(tickBulb);
+        };
+        requestAnimationFrame(tickBulb);
+
+        window.addEventListener(
+          "pointermove",
+          (e) => {
+            if (isTouchOrMobile() || prefersReduced) return;
+            const dx = (e.clientX / window.innerWidth - 0.85) * 0.6;
+            bulbAngVel += dx * 0.14;
+          },
+          { passive: true }
+        );
+
+        bulbBtn.addEventListener("click", () => {
+          cordVel = 7.5;
+          bulbAngVel += (Math.random() > 0.5 ? 1 : -1) * 2.2;
+          const isLight = document.documentElement.getAttribute("data-theme") === "light";
+          const nextTheme = isLight ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", nextTheme);
+          bulbHint.textContent = nextTheme === "light" ? "DARK" : "LIGHT";
+        });
+
+        // -------------------------------------------------------------------
+        // 3. AI Data Streams & Neural Telemetry Background Canvas
+        // -------------------------------------------------------------------
+        const aiCanvas = document.getElementById("ai-stream-canvas");
+        if (aiCanvas && !prefersReduced) {
+          const aCtx = aiCanvas.getContext("2d");
+          let aW = 0;
+          let aH = 0;
+          let streams = [];
+          const TOKENS = ["01", "∇L", "W·x", "σ(z)", "Q·Kᵀ", "AI", "ML", "F1", "0xA", "Σw"];
+
+          const initStreams = () => {
+            aW = window.innerWidth;
+            aH = window.innerHeight;
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            aiCanvas.width = Math.round(aW * dpr);
+            aiCanvas.height = Math.round(aH * dpr);
+            aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const cols = isTouchOrMobile() ? 10 : 22;
+            streams = Array.from({ length: cols }, (_, i) => ({
+              x: ((i + 0.5) / cols) * aW,
+              y: Math.random() * aH,
+              speed: 0.45 + Math.random() * 0.75,
+              tokenIdx: i % TOKENS.length,
+              alpha: 0.08 + Math.random() * 0.14,
+            }));
+          };
+
+          const tickStreams = () => {
+            aCtx.clearRect(0, 0, aW, aH);
+            const isLight = document.documentElement.getAttribute("data-theme") === "light";
+            aCtx.font = '500 10px "JetBrains Mono", monospace';
+            aCtx.textAlign = "center";
+
+            for (let i = 0; i < streams.length; i += 1) {
+              const s = streams[i];
+              s.y += s.speed;
+              if (s.y > aH + 60) {
+                s.y = -40;
+                s.tokenIdx = (s.tokenIdx + 1) % TOKENS.length;
+              }
+
+              // Subtle vertical data rail
+              aCtx.strokeStyle = isLight
+                ? `rgba(17, 17, 19, ${(s.alpha * 0.45).toFixed(3)})`
+                : `rgba(245, 245, 243, ${(s.alpha * 0.35).toFixed(3)})`;
+              aCtx.lineWidth = 1;
+              aCtx.beginPath();
+              aCtx.moveTo(s.x, s.y - 36);
+              aCtx.lineTo(s.x, s.y - 8);
+              aCtx.stroke();
+
+              // AI motif token
+              const isCrimson = i % 4 === 0;
+              aCtx.fillStyle = isCrimson
+                ? `rgba(225, 29, 46, ${(s.alpha * 2.1).toFixed(3)})`
+                : isLight
+                  ? `rgba(17, 17, 19, ${(s.alpha * 1.4).toFixed(3)})`
+                  : `rgba(245, 245, 243, ${(s.alpha * 1.2).toFixed(3)})`;
+              aCtx.fillText(TOKENS[s.tokenIdx], s.x, s.y);
+            }
+            requestAnimationFrame(tickStreams);
+          };
+
+          initStreams();
+          window.addEventListener("resize", initStreams);
+          requestAnimationFrame(tickStreams);
+        }
+
+        // -------------------------------------------------------------------
+        // 4. Spring-Physics Cursor Spotlight
+        // -------------------------------------------------------------------
+        const spotlight = document.getElementById("spotlight");
+        let targetX = window.innerWidth * 0.5;
+        let targetY = window.innerHeight * 0.38;
+        let curX = targetX;
+        let curY = targetY;
+
+        const tickSpotlight = () => {
+          const isLight = document.documentElement.getAttribute("data-theme") === "light";
+          if (isTouchOrMobile() || prefersReduced) {
+            spotlight.style.background = isLight
+              ? "radial-gradient(75% 48% at 50% 25%, rgba(225,29,46,0.06) 0%, transparent 78%)"
+              : "radial-gradient(75% 48% at 50% 28%, rgba(225,29,46,0.11) 0%, transparent 80%)";
+            return;
+          }
+          curX += (targetX - curX) * 0.1;
+          curY += (targetY - curY) * 0.1;
+          spotlight.style.background = isLight
+            ? `radial-gradient(460px circle at ${curX.toFixed(1)}px ${curY.toFixed(1)}px, rgba(225,29,46,0.07), transparent 72%)`
+            : `radial-gradient(480px circle at ${curX.toFixed(1)}px ${curY.toFixed(1)}px, rgba(245,245,243,0.085), rgba(225,29,46,0.04) 42%, transparent 74%)`;
+          requestAnimationFrame(tickSpotlight);
+        };
+
+        window.addEventListener(
+          "pointermove",
+          (e) => {
+            targetX = e.clientX;
+            targetY = e.clientY;
+          },
+          { passive: true }
+        );
+        tickSpotlight();
+
+        // -------------------------------------------------------------------
+        // 5. Scroll Choreography & Foreground Portrait Film-Grain Dissolve
+        // -------------------------------------------------------------------
+        const navBar = document.getElementById("nav-bar");
+        const scrollRail = document.getElementById("scroll-rail");
+        const heroSection = document.getElementById("cover");
+        const frostedWrap = document.getElementById("frosted-wrap");
+        const portraitImg = document.getElementById("portrait-img");
+        const grainCanvas = document.getElementById("portrait-grain-canvas");
+        const heroCaption = document.getElementById("hero-caption");
+        const menuBtn = document.getElementById("menu-btn");
+        const drawer = document.getElementById("mobile-drawer");
+        const navLinks = Array.from(document.querySelectorAll("[data-nav]"));
+
+        let portraitGrains = [];
+        let gW = 0;
+        let gH = 0;
+
+        const buildPortraitGrains = () => {
+          if (prefersReduced || !portraitImg.complete || !portraitImg.naturalWidth) return;
+          const rect = grainCanvas.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return;
+
+          gW = Math.round(rect.width);
+          gH = Math.round(rect.height);
+          const dpr = Math.min(window.devicePixelRatio || 1, isTouchOrMobile() ? 1.5 : 2);
+          grainCanvas.width = gW * dpr;
+          grainCanvas.height = gH * dpr;
+          const gCtx = grainCanvas.getContext("2d");
+          gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const off = document.createElement("canvas");
+          off.width = gW;
+          off.height = gH;
+          const oCtx = off.getContext("2d");
+
+          // Draw cutout image aspect-fit bottom-center into offscreen canvas
+          const scale = Math.min(gW / portraitImg.naturalWidth, gH / portraitImg.naturalHeight);
+          const dw = portraitImg.naturalWidth * scale;
+          const dh = portraitImg.naturalHeight * scale;
+          const dx = (gW - dw) * 0.5;
+          const dy = gH - dh;
+          oCtx.drawImage(portraitImg, dx, dy, dw, dh);
+
+          const data = oCtx.getImageData(0, 0, gW, gH).data;
+          const step = isTouchOrMobile() ? 7 : 4;
+          portraitGrains = [];
+
+          for (let y = 0; y < gH; y += step) {
+            for (let x = 0; x < gW; x += step) {
+              const i = (y * gW + x) * 4;
+              const a = data[i + 3];
+              if (a < 40) continue;
+              const r = data[i];
+              const g = data[i + 1];
+              const b = data[i + 2];
+              const hash = ((x * 73 + y * 137) % 100) / 100;
+              const angle = Math.atan2(y - gH * 0.48, x - gW * 0.5) + (hash - 0.5) * 1.4;
+              const drift = 45 + hash * 165;
+              portraitGrains.push({
+                x,
+                y,
+                r,
+                g,
+                b,
+                vx: Math.cos(angle) * drift,
+                vy: Math.sin(angle) * drift - 50,
+                size: 1.2 + hash * 1.5,
+                startAt: hash * 0.25,
+              });
+            }
+          }
+        };
+
+        portraitImg.addEventListener("load", buildPortraitGrains);
+        if (portraitImg.complete) buildPortraitGrains();
+
+        let grainBurst = 0;
+        let grainTarget = 0;
+        let grainRaf = 0;
+        let lastGrainTs = performance.now();
+
+        const renderPortraitGrain = (p) => {
+          if (prefersReduced || !gW || !gH) return;
+          const gCtx = grainCanvas.getContext("2d");
+          gCtx.clearRect(0, 0, gW, gH);
+
+          // Immediate disintegration over 0.3s on slightest scroll, revealing PORTFOLIO behind
+          const imgFade = Math.max(0, 1 - p * 1.6);
+          portraitImg.style.opacity = imgFade.toFixed(3);
+          portraitImg.style.filter =
+            p > 0.01
+              ? `drop-shadow(0 24px 48px rgba(0,0,0,.65)) blur(${(p * 4.5).toFixed(2)}px)`
+              : "drop-shadow(0 24px 48px rgba(0,0,0,.65))";
+
+          if (p <= 0.005) return;
+          const emerge = Math.min(1, p / 0.14);
+
+          for (let i = 0; i < portraitGrains.length; i += 1) {
+            const pt = portraitGrains[i];
+            const local = Math.min(1, Math.max(0, (p - pt.startAt) / (0.9 - pt.startAt)));
+            const eased = local * local * (3 - 2 * local);
+            const alpha = emerge * Math.max(0, 1 - eased * 1.04);
+            if (alpha <= 0.02) continue;
+            gCtx.fillStyle = `rgba(${pt.r}, ${pt.g}, ${pt.b}, ${alpha.toFixed(2)})`;
+            gCtx.fillRect(
+              pt.x + pt.vx * eased * 1.45,
+              pt.y + pt.vy * eased * 1.45,
+              pt.size,
+              pt.size
+            );
+          }
+        };
+
+        const tickGrainBurst = (now) => {
+          const dtMs = Math.min(48, Math.max(4, now - lastGrainTs));
+          lastGrainTs = now;
+          const step = dtMs / 600; // 0.5x burst speed (600ms full disintegration)
+
+          if (Math.abs(grainTarget - grainBurst) <= step) {
+            grainBurst = grainTarget;
+            renderPortraitGrain(grainBurst);
+            grainRaf = 0;
+            return;
+          }
+          grainBurst += grainTarget > grainBurst ? step : -step;
+          renderPortraitGrain(grainBurst);
+          grainRaf = requestAnimationFrame(tickGrainBurst);
+        };
+
+        const onScroll = () => {
+          const y = window.scrollY;
+          const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          scrollRail.style.transform = `scaleX(${Math.min(1, y / max).toFixed(4)})`;
+          navBar.classList.toggle("is-scrolled", y > 40);
+
+          if (!prefersReduced) {
+            const p = Math.min(1, Math.max(0, y / Math.max(1, heroSection.offsetHeight * 0.85)));
+            // Keep PORTFOLIO clearly visible behind as portrait disintegrates
+            frostedWrap.style.transform = `translate3d(0, ${(-p * 42).toFixed(1)}px, 0)`;
+            frostedWrap.style.opacity = String(Math.max(0.15, 1 - Math.max(0, p - 0.35) * 1.25).toFixed(3));
+            heroCaption.style.transform = `translate3d(0, ${(-p * 50).toFixed(1)}px, 0)`;
+            heroCaption.style.opacity = String(Math.max(0, 1 - p * 1.45).toFixed(3));
+
+            if (document.body.classList.contains("intro-ready")) {
+              // Scroll-triggered scrub target starting at top of viewport, smoothed at 0.5x burst speed
+              const scrubRange = Math.max(180, heroSection.offsetHeight * 0.55);
+              grainTarget = Math.min(1, Math.max(0, y / scrubRange));
+              if (!grainRaf && Math.abs(grainTarget - grainBurst) > 0.001) {
+                lastGrainTs = performance.now();
+                grainRaf = requestAnimationFrame(tickGrainBurst);
+              }
+            }
+          }
+        };
+
+        window.addEventListener("resize", () => {
+          buildPortraitGrains();
+          onScroll();
+        });
+        window.addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
+        onScroll();
+
+        const sectionObserver = new IntersectionObserver(
+          (entries) => {
+            const hit = entries.find((entry) => entry.isIntersecting);
+            if (!hit) return;
+            navLinks.forEach((a) => a.classList.toggle("is-active", a.dataset.nav === hit.target.id));
+          },
+          { rootMargin: "-25% 0px -55% 0px", threshold: 0.1 }
+        );
+        ["cover", "intro", "capabilities", "work", "contact"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) sectionObserver.observe(el);
+        });
+
+        const revealEls = Array.from(document.querySelectorAll(".cinema-reveal"));
+        const checkRevealsInView = () => {
+          const vh = window.innerHeight || 900;
+          revealEls.forEach((el) => {
+            if (el.classList.contains("is-visible")) return;
+            const r = el.getBoundingClientRect();
+            if (r.top < vh * 0.96 && r.bottom > 0) {
+              el.classList.add("is-visible");
+            }
+          });
+        };
+
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: "80px 0px 80px 0px", threshold: 0.02 }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+        window.addEventListener("scroll", checkRevealsInView, { passive: true });
+        window.addEventListener("hashchange", checkRevealsInView);
+        checkRevealsInView();
+
+        menuBtn.addEventListener("click", () => {
+          const open = drawer.classList.toggle("is-open");
+          menuBtn.setAttribute("aria-expanded", String(open));
+        });
+        drawer.querySelectorAll("a").forEach((a) => {
+          a.addEventListener("click", () => {
+            drawer.classList.remove("is-open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+
+        // -------------------------------------------------------------------
+        // 6. CSE (AI & ML) Skill Matrix
+        // -------------------------------------------------------------------
+        const SKILLS = [
+          { name: "Python", cat: "ML & DL", level: "Core", note: "Numerical computing, data pipelines & model orchestration" },
+          { name: "PyTorch", cat: "ML & DL", level: "Research", note: "Neural network architectures, autograd & fine-tuning" },
+          { name: "Scikit-learn", cat: "ML & DL", level: "Core", note: "Classical ML, feature engineering & cross-validation" },
+          { name: "NumPy / Pandas", cat: "ML & DL", level: "Core", note: "Vectorized tensor math & structured dataset cleaning" },
+          { name: "Transformers", cat: "ML & DL", level: "Research", note: "Attention models, embeddings & HuggingFace workflows" },
+          { name: "RAG Pipelines", cat: "NLP & LLM", level: "Production", note: "Hybrid BM25 + dense vector document retrieval" },
+          { name: "Vector DBs", cat: "NLP & LLM", level: "Production", note: "Semantic chunking, indexing & metadata filtering" },
+          { name: "Prompt Evals", cat: "NLP & LLM", level: "Research", note: "Golden-dataset benchmarks & hallucination audits" },
+          { name: "LangChain", cat: "NLP & LLM", level: "Active", note: "Tool-calling agents & structured output chains" },
+          { name: "OpenCV", cat: "Vision", level: "Active", note: "Image preprocessing, feature extraction & CV pipelines" },
+          { name: "FastAPI", cat: "MLOps", level: "Production", note: "Low-latency model serving & streaming inference APIs" },
+          { name: "PostgreSQL", cat: "MLOps", level: "Production", note: "pgvector storage & experiment telemetry schemas" },
+          { name: "Docker", cat: "MLOps", level: "Production", note: "Reproducible GPU/CPU training & serving containers" },
+          { name: "Linux / Bash", cat: "MLOps", level: "Core", note: "Remote training jobs, process profiling & CLI tools" },
+          { name: "Git", cat: "MLOps", level: "Core", note: "Experiment versioning & collaborative ML workflows" },
+        ];
+        const CATS = ["All", "ML & DL", "NLP & LLM", "Vision", "MLOps"];
+        let activeCat = "All";
+        let activeSkill = SKILLS[0];
+
+        const renderSkills = () => {
+          document.getElementById("skill-filters").innerHTML = CATS.map(
+            (c) =>
+              `<button type="button" class="filter-pill ${c === activeCat ? "is-active" : ""}" data-cat="${c}">${c}</button>`
+          ).join("");
+
+          const list = activeCat === "All" ? SKILLS : SKILLS.filter((s) => s.cat === activeCat);
+          document.getElementById("skill-grid").innerHTML = list
+            .map(
+              (s) => `
+              <button type="button" class="skill-pill ${s.name === activeSkill.name ? "is-active" : ""}" data-skill="${s.name}">
+                <span class="font-mono" style="font-size:.58rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase">${s.cat}</span>
+                <span class="font-display" style="font-size:1.55rem;font-weight:700;text-transform:uppercase;margin-top:.35rem">${s.name}</span>
+              </button>`
+            )
+            .join("");
+
+          document.getElementById("skill-inspector").innerHTML = `
+            <span style="display:flex;align-items:center;gap:.75rem">
+              <span class="tag" style="color:var(--crimson);border-color:rgba(225,29,46,.55)">${activeSkill.level}</span>
+              <span class="font-mono" style="font-size:.75rem;letter-spacing:.14em;text-transform:uppercase">${activeSkill.name}</span>
+            </span>
+            <span style="font-size:.875rem;color:var(--muted)">${activeSkill.note}</span>`;
+        };
+
+        document.getElementById("intro").addEventListener("click", (e) => {
+          const catBtn = e.target.closest("[data-cat]");
+          if (catBtn) {
+            activeCat = catBtn.dataset.cat;
+            renderSkills();
+          }
+          const skillBtn = e.target.closest("[data-skill]");
+          if (skillBtn) {
+            activeSkill = SKILLS.find((s) => s.name === skillBtn.dataset.skill) || activeSkill;
+            renderSkills();
+          }
+        });
+        renderSkills();
+
+        // -------------------------------------------------------------------
+        // 7. Capabilities Accordion + Cursor-Receptive Tilt
+        // -------------------------------------------------------------------
+        const CAPS = [
+          { index: "01", title: "Neural & ML Modeling", summary: "Training, fine-tuning, and benchmarking deep learning and classical ML models.", approach: "Structuring clean dataset splits, loss functions, and ablation studies in PyTorch and Scikit-learn." },
+          { index: "02", title: "RAG & LLM Pipelines", summary: "Citation-backed retrieval systems, semantic chunking, and structured tool calling.", approach: "Combining BM25 lexical search with dense vector embeddings and cross-encoder re-ranking for grounded outputs." },
+          { index: "03", title: "Computer Vision & NLP", summary: "Applied perception pipelines, text classification, and embedding-based search.", approach: "Building preprocessing, augmentation, and inference pipelines with OpenCV and Transformer backbones." },
+          { index: "04", title: "Evaluation & Grounding", summary: "Automated benchmark suites measuring accuracy, F1, citation fidelity, and drift.", approach: "Golden-dataset test matrices, confusion analysis, and P50/P95 latency regression tracking." },
+          { index: "05", title: "MLOps & Model Serving", summary: "Containerized FastAPI inference endpoints, pgvector storage, and reproducible runs.", approach: "Packaging models cleanly with Docker, typed schemas, and deterministic environment configs." },
+        ];
+
+        const capList = document.getElementById("cap-list");
+        capList.innerHTML = CAPS.map(
+          (c, i) => `
+          <div class="cap-row ${i === 0 ? "is-open" : ""}">
+            <button type="button" class="cap-trigger" aria-expanded="${i === 0}">
+              <span style="display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:baseline;flex:1">
+                <span class="font-mono" style="font-size:.75rem;color:var(--crimson)">${c.index}</span>
+                <span style="display:block;flex:1;min-width:220px">
+                  <span class="font-display" style="display:block;font-size:clamp(1.85rem,4.5vw,3rem);font-weight:700;text-transform:uppercase;line-height:1">${c.title}</span>
+                  <span style="display:block;margin-top:.35rem;font-size:.875rem;color:var(--muted)">${c.summary}</span>
+                </span>
+              </span>
+              <span class="cap-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="cap-panel">
+              <div class="cap-panel-inner">
+                <p style="padding:0 .5rem 1.75rem;font-size:.9rem;line-height:1.68;color:var(--muted);max-width:44rem">${c.approach}</p>
+              </div>
+            </div>
+          </div>`
+        ).join("");
+
+        capList.querySelectorAll(".cap-row").forEach((row) => {
+          const trigger = row.querySelector(".cap-trigger");
+          trigger.addEventListener("click", () => {
+            const open = row.classList.contains("is-open");
+            capList.querySelectorAll(".cap-row").forEach((r) => {
+              r.classList.remove("is-open");
+              r.querySelector(".cap-trigger").setAttribute("aria-expanded", "false");
+            });
+            if (!open) {
+              row.classList.add("is-open");
+              trigger.setAttribute("aria-expanded", "true");
+            }
+          });
+          row.addEventListener("pointermove", (e) => {
+            if (isTouchOrMobile() || prefersReduced) return;
+            const rect = row.getBoundingClientRect();
+            const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+            row.style.transform = `perspective(1000px) rotateX(${(-ny * 2.8).toFixed(2)}deg) rotateY(${(nx * 3.8).toFixed(2)}deg)`;
+          });
+          row.addEventListener("pointerleave", () => {
+            row.style.transform = "";
+          });
+        });
+
+        // -------------------------------------------------------------------
+        // 8. 50-Block Breakout Sequence (Revealing "ENGINEER" on Hit)
+        // -------------------------------------------------------------------
+        const bCanvas = document.getElementById("breakout-canvas");
+        const bStatus = document.getElementById("breakout-status");
+        const bReplay = document.getElementById("breakout-replay");
+        const speedInput = document.getElementById("ball-speed");
+        const speedVal = document.getElementById("ball-speed-val");
+
+        if (bCanvas) {
+          const bCtx = bCanvas.getContext("2d");
+          const COLS = 10;
+          const ROWS = 5;
+          const WORD = "ENGINEER";
+          let bW = 0;
+          let bH = 0;
+          let blocks = [];
+          let sparks = [];
+          let speedMult = 1.0;
+          let ball = { x: 0, y: 0, dx: 0.65, dy: -0.76, r: 6.5, trail: [] };
+          let paddle = { x: 0, w: 104, h: 10 };
+          let pointerPaddleX = null;
+          let bInView = false;
+          let bRaf = 0;
+          let revealed = false;
+
+          if (speedInput) {
+            speedInput.addEventListener("input", () => {
+              speedMult = parseFloat(speedInput.value) || 1.0;
+              if (speedVal) speedVal.textContent = `${speedMult.toFixed(1)}×`;
+            });
+          }
+
+          const normalizeBall = (dx, dy) => {
+            const len = Math.hypot(dx, dy) || 1;
+            return { dx: dx / len, dy: dy / len };
+          };
+
+          const setupBreakout = () => {
+            const rect = bCanvas.getBoundingClientRect();
+            bW = Math.max(280, Math.round(rect.width));
+            bH = Math.max(360, Math.round(rect.height));
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            bCanvas.width = bW * dpr;
+            bCanvas.height = bH * dpr;
+            bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            paddle.w = Math.max(76, Math.min(130, bW * 0.14));
+            paddle.x = (bW - paddle.w) * 0.5;
+
+            const padX = Math.max(16, bW * 0.04);
+            const topY = 24;
+            const gridW = bW - padX * 2;
+            const gridH = Math.min(175, bH * 0.36);
+            const gap = 5;
+            const cellW = (gridW - gap * (COLS - 1)) / COLS;
+            const cellH = (gridH - gap * (ROWS - 1)) / ROWS;
+
+            blocks = [];
+            for (let r = 0; r < ROWS; r += 1) {
+              for (let c = 0; c < COLS; c += 1) {
+                const isLetter = r === 2 && c >= 1 && c <= 8;
+                blocks.push({
+                  x: padX + c * (cellW + gap),
+                  y: topY + r * (cellH + gap),
+                  w: cellW,
+                  h: cellH,
+                  letter: isLetter ? WORD[c - 1] : "",
+                  isLetter,
+                  revealAnim: prefersReduced && isLetter ? 1 : 0,
+                  alive: !prefersReduced,
+                });
+              }
+            }
+
+            const initDir = normalizeBall((Math.random() > 0.5 ? 1 : -1) * 0.62, -0.78);
+            ball = { x: bW * 0.5, y: bH - 52, dx: initDir.dx, dy: initDir.dy, r: 6.5, trail: [] };
+            sparks = [];
+            revealed = prefersReduced;
+            bStatus.textContent = prefersReduced
+              ? "50-BLOCK GRID // ENGINEER REVEALED"
+              : "50-BLOCK GRID // 0 / 8 LETTERS REVEALED";
+          };
+
+          const spawnDebris = (bx, by, bw, bh) => {
+            for (let i = 0; i < 10; i += 1) {
+              const ang = Math.random() * Math.PI * 2;
+              const spd = 1.2 + Math.random() * 3.6;
+              sparks.push({
+                x: bx + bw * 0.5,
+                y: by + bh * 0.5,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd,
+                life: 1,
+                red: i % 2 === 0,
+              });
+            }
+          };
+
+          const stepPhysics = (stepSpeed) => {
+            ball.x += ball.dx * stepSpeed;
+            ball.y += ball.dy * stepSpeed;
+
+            if (ball.x - ball.r < 0) {
+              ball.x = ball.r;
+              ball.dx = Math.abs(ball.dx);
+            } else if (ball.x + ball.r > bW) {
+              ball.x = bW - ball.r;
+              ball.dx = -Math.abs(ball.dx);
+            }
+            if (ball.y - ball.r < 0) {
+              ball.y = ball.r;
+              ball.dy = Math.abs(ball.dy);
+            }
+
+            const paddleY = bH - 26;
+            if (
+              ball.dy > 0 &&
+              ball.y + ball.r >= paddleY &&
+              ball.y - ball.r <= paddleY + paddle.h &&
+              ball.x >= paddle.x - 4 &&
+              ball.x <= paddle.x + paddle.w + 4
+            ) {
+              const hitOffset = Math.max(-1, Math.min(1, (ball.x - (paddle.x + paddle.w * 0.5)) / (paddle.w * 0.5)));
+              const bounceAngle = hitOffset * (Math.PI / 3);
+              const norm = normalizeBall(Math.sin(bounceAngle), -Math.cos(bounceAngle));
+              ball.dx = norm.dx;
+              ball.dy = norm.dy;
+              ball.y = paddleY - ball.r;
+            } else if (ball.y - ball.r > bH) {
+              ball.x = paddle.x + paddle.w * 0.5;
+              ball.y = paddleY - ball.r - 2;
+              const resetDir = normalizeBall((Math.random() - 0.5) * 0.8, -1);
+              ball.dx = resetDir.dx;
+              ball.dy = resetDir.dy;
+            }
+
+            for (let i = 0; i < blocks.length; i += 1) {
+              const bk = blocks[i];
+              if (!bk.alive) continue;
+              const cx = Math.max(bk.x, Math.min(ball.x, bk.x + bk.w));
+              const cy = Math.max(bk.y, Math.min(ball.y, bk.y + bk.h));
+              const dx = ball.x - cx;
+              const dy = ball.y - cy;
+
+              if (dx * dx + dy * dy <= ball.r * ball.r) {
+                const overlapX = Math.min(ball.x + ball.r - bk.x, bk.x + bk.w - (ball.x - ball.r));
+                const overlapY = Math.min(ball.y + ball.r - bk.y, bk.y + bk.h - (ball.y - ball.r));
+                if (overlapX < overlapY) ball.dx = -ball.dx;
+                else ball.dy = -ball.dy;
+
+                if (Math.abs(ball.dy) < 0.25) {
+                  const nudged = normalizeBall(ball.dx, ball.dy < 0 ? -0.35 : 0.35);
+                  ball.dx = nudged.dx;
+                  ball.dy = nudged.dy;
+                }
+                bk.alive = false;
+                spawnDebris(bk.x, bk.y, bk.w, bk.h);
+                break;
+              }
+            }
+          };
+
+          const drawBreakout = () => {
+            bCtx.clearRect(0, 0, bW, bH);
+            let revealedLetters = 0;
+            for (let i = 0; i < blocks.length; i += 1) {
+              if (blocks[i].isLetter && !blocks[i].alive) revealedLetters += 1;
+            }
+            if (!revealed) {
+              bStatus.textContent = `50-BLOCK GRID // ${revealedLetters} / 8 LETTERS REVEALED`;
+              if (revealedLetters === 8) {
+                revealed = true;
+                bStatus.textContent = "50-BLOCK GRID // ENGINEER REVEALED";
+              }
+            }
+
+            for (let i = 0; i < blocks.length; i += 1) {
+              const bk = blocks[i];
+              if (bk.alive) {
+                bCtx.fillStyle = "rgba(18, 18, 22, 0.94)";
+                bCtx.fillRect(bk.x, bk.y, bk.w, bk.h);
+                bCtx.strokeStyle = "rgba(245, 245, 243, 0.16)";
+                bCtx.lineWidth = 1;
+                bCtx.strokeRect(bk.x + 0.5, bk.y + 0.5, bk.w - 1, bk.h - 1);
+              } else if (bk.isLetter) {
+                bk.revealAnim = Math.min(1, bk.revealAnim + 0.06);
+                bCtx.save();
+                bCtx.shadowColor = `rgba(225, 29, 46, ${(0.9 * bk.revealAnim).toFixed(2)})`;
+                bCtx.shadowBlur = 22 * bk.revealAnim;
+                const fontSize = Math.max(16, Math.min(30, bk.h * 0.85));
+                bCtx.font = `800 ${fontSize}px "Barlow Condensed", sans-serif`;
+                bCtx.textAlign = "center";
+                bCtx.textBaseline = "middle";
+                bCtx.fillStyle = `rgba(245, 245, 243, ${bk.revealAnim.toFixed(2)})`;
+                bCtx.fillText(bk.letter, bk.x + bk.w * 0.5, bk.y + bk.h * 0.53);
+                bCtx.restore();
+              }
+            }
+
+            for (let i = sparks.length - 1; i >= 0; i -= 1) {
+              const s = sparks[i];
+              s.x += s.vx;
+              s.y += s.vy;
+              s.vy += 0.09;
+              s.life -= 0.028;
+              if (s.life <= 0) {
+                sparks.splice(i, 1);
+                continue;
+              }
+              bCtx.fillStyle = s.red
+                ? `rgba(225, 29, 46, ${s.life.toFixed(2)})`
+                : `rgba(245, 245, 243, ${s.life.toFixed(2)})`;
+              bCtx.fillRect(s.x, s.y, 2.5, 2.5);
+            }
+
+            const targetPx = pointerPaddleX !== null ? pointerPaddleX - paddle.w * 0.5 : ball.x - paddle.w * 0.5;
+            paddle.x += (Math.max(8, Math.min(bW - paddle.w - 8, targetPx)) - paddle.x) * 0.24;
+            const paddleY = bH - 26;
+
+            bCtx.fillStyle = "#F5F5F3";
+            bCtx.fillRect(paddle.x, paddleY, paddle.w, paddle.h);
+            bCtx.fillStyle = "#E11D2E";
+            bCtx.fillRect(paddle.x + paddle.w * 0.25, paddleY, paddle.w * 0.5, 2.5);
+
+            if (!prefersReduced) {
+              ball.trail.push({ x: ball.x, y: ball.y });
+              if (ball.trail.length > 9) ball.trail.shift();
+
+              const baseSpeed = bW < 500 ? 4.8 : 6.2;
+              const totalStep = baseSpeed * speedMult;
+              const subSteps = totalStep > 7 ? 2 : 1;
+              for (let s = 0; s < subSteps; s += 1) stepPhysics(totalStep / subSteps);
+
+              for (let i = 0; i < ball.trail.length; i += 1) {
+                const tr = ball.trail[i];
+                const a = ((i + 1) / ball.trail.length) * 0.36;
+                bCtx.fillStyle = `rgba(225, 29, 46, ${a.toFixed(2)})`;
+                bCtx.beginPath();
+                bCtx.arc(tr.x, tr.y, ball.r * 0.85, 0, Math.PI * 2);
+                bCtx.fill();
+              }
+
+              bCtx.fillStyle = "#FF3B4C";
+              bCtx.beginPath();
+              bCtx.arc(ball.x, ball.y, ball.r + 3.5, 0, Math.PI * 2);
+              bCtx.fill();
+              bCtx.fillStyle = "#F5F5F3";
+              bCtx.beginPath();
+              bCtx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+              bCtx.fill();
+            }
+
+            if (bInView && !prefersReduced) bRaf = requestAnimationFrame(drawBreakout);
+          };
+
+          setupBreakout();
+          drawBreakout();
+          window.addEventListener("resize", () => {
+            setupBreakout();
+            drawBreakout();
+          });
+          bCanvas.addEventListener("pointermove", (e) => {
+            pointerPaddleX = e.clientX - bCanvas.getBoundingClientRect().left;
+          });
+          bCanvas.addEventListener("pointerleave", () => {
+            pointerPaddleX = null;
+          });
+          bReplay.addEventListener("click", () => {
+            setupBreakout();
+            if (!prefersReduced) {
+              cancelAnimationFrame(bRaf);
+              bRaf = requestAnimationFrame(drawBreakout);
+            }
+          });
+          const bObs = new IntersectionObserver(
+            (entries) => {
+              bInView = entries[0].isIntersecting;
+              if (bInView && !prefersReduced) {
+                cancelAnimationFrame(bRaf);
+                bRaf = requestAnimationFrame(drawBreakout);
+              } else cancelAnimationFrame(bRaf);
+            },
+            { threshold: 0.05 }
+          );
+          bObs.observe(bCanvas);
+        }
+
+        // -------------------------------------------------------------------
+        // 9. Featured AI & ML Work & 3D Solar Shadow Break
+        // -------------------------------------------------------------------
+        const CASES = [
+          { index: "01", title: "SignalRAG Engine", status: "In Build", summary: "Citation-first hybrid retrieval pipeline ingesting technical PDFs with verifiable span citations.", stack: ["Python", "PyTorch", "FastAPI", "pgvector"] },
+          { index: "02", title: "EvalBench Harness", status: "Architecture Draft", summary: "Automated LLM evaluation suite measuring JSON-schema pass rates, hallucination drift, and P95 latency.", stack: ["Python", "Prompt Evals", "PostgreSQL", "Docker"] },
+          { index: "03", title: "VisionTrack CV", status: "In Build", summary: "Real-time object detection and frame-level anomaly tracking pipeline tuned for edge inference.", stack: ["PyTorch", "OpenCV", "NumPy", "FastAPI"] },
+          { index: "04", title: "TensorLab Benchmarks", status: "Research Lab", summary: "Controlled experiments comparing quantization, chunk-overlap ratios, and embedding models.", stack: ["Python", "Transformers", "Scikit-learn", "Linux"] },
+        ];
+
+        const renderCase = (c, idx) => `
+          <article class="case-card cinema-reveal ${idx % 2 === 1 ? "is-reversed" : ""}" style="--delay:${(idx % 2) * 0.12}s">
+            <div class="case-visual">
+              <div class="mockup">
+                <div style="height:28px;border-bottom:1px solid rgba(245,245,243,.12);display:flex;align-items:center;justify-content:space-between;padding:0 .75rem;background:#0b0b0d;font-family:var(--mono);font-size:.6rem;color:#6e6e6a">
+                  <span>● ● ●</span>
+                  <span>CASE // ${c.title.toUpperCase()}</span>
+                </div>
+                <svg viewBox="0 0 480 250" style="width:100%;height:calc(100% - 28px);padding:14px" fill="none">
+                  <rect x="20" y="34" width="120" height="72" fill="#0F0F12" stroke="#F5F5F3" stroke-opacity="0.22" />
+                  <rect x="34" y="52" width="54" height="5" fill="#E11D2E" />
+                  <path d="M140 70 H190" stroke="#E11D2E" stroke-width="1.5" />
+                  <rect x="190" y="34" width="120" height="72" fill="#13090B" stroke="#E11D2E" stroke-opacity="0.7" />
+                  <path d="M310 70 H360" stroke="#F5F5F3" stroke-opacity="0.35" stroke-width="1.5" />
+                  <rect x="360" y="34" width="100" height="168" fill="#0F0F12" stroke="#F5F5F3" stroke-opacity="0.32" />
+                  <rect x="20" y="130" width="290" height="72" fill="#0B0B0D" stroke="#F5F5F3" stroke-opacity="0.16" />
+                </svg>
+              </div>
+            </div>
+            <div class="case-body">
+              <div class="font-mono" style="display:flex;gap:.6rem;align-items:center;font-size:.65rem;text-transform:uppercase">
+                <span style="color:var(--crimson)">${c.index}</span>
+                <span class="tag">${c.status}</span>
+              </div>
+              <h3 class="font-display" style="font-size:clamp(2rem,4.5vw,3.1rem);text-transform:uppercase;margin-top:.75rem">${c.title}</h3>
+              <p style="margin-top:.75rem;line-height:1.65;color:var(--muted)">${c.summary}</p>
+              <div style="margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:.4rem">
+                ${c.stack.map((t) => `<span class="tag">${t}</span>`).join("")}
+              </div>
+            </div>
+          </article>`;
+
+        document.getElementById("case-top").innerHTML = CASES.slice(0, 2).map(renderCase).join("");
+        document.getElementById("case-bottom").innerHTML = CASES.slice(2).map(renderCase).join("");
+        document.querySelectorAll("#work .cinema-reveal").forEach((el) => revealObserver.observe(el));
+
+        const solarBreak = document.getElementById("solar-break");
+        const solarShadow = document.getElementById("solar-shadow");
+        const solarTitle = document.getElementById("solar-title");
+        const solarMeta = document.getElementById("solar-meta");
+        const solarHint = document.getElementById("solar-hint");
+
+        solarBreak.addEventListener("pointermove", (e) => {
+          if (isTouchOrMobile() || prefersReduced) return;
+          const rect = solarBreak.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+          const deg = Math.round((Math.atan2(ny, nx) * 180) / Math.PI + 180);
+          solarMeta.textContent = `SOLAR SHADOW ENGINE // AZIMUTH ${deg}°`;
+          solarShadow.style.transform = `translate3d(${(-nx * 32).toFixed(1)}px, ${(-ny * 24).toFixed(1)}px, 0)`;
+          solarTitle.style.transform = `rotateX(${(-ny * 7).toFixed(2)}deg) rotateY(${(nx * 9).toFixed(2)}deg)`;
+        });
+
+        solarBreak.addEventListener("touchmove", (e) => {
+          if (!isTouchOrMobile() || prefersReduced) return;
+          const t = e.touches[0];
+          if (!t) return;
+          const rect = solarBreak.getBoundingClientRect();
+          const x = Math.round(Math.max(10, Math.min(90, ((t.clientX - rect.left) / rect.width) * 100)));
+          const y = Math.round(Math.max(15, Math.min(85, ((t.clientY - rect.top) / rect.height) * 100)));
+          solarMeta.textContent = `TOUCH FLARE PARALLAX // ${x}% · ${y}%`;
+          solarHint.textContent = "Drag finger across frame to shift ambient solar flare";
+        });
+
+        // -------------------------------------------------------------------
+        // 10. Copy Email & Fire Embers
+        // -------------------------------------------------------------------
+        const copyBtn = document.getElementById("copy-email");
+        const copyStatus = document.getElementById("copy-status");
+        const toast = document.getElementById("toast");
+        let toastTimer = 0;
+
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText("abhijithss0666@gmail.com");
+          } catch {
+            const ta = document.createElement("textarea");
+            ta.value = "abhijithss0666@gmail.com";
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          copyStatus.textContent = "Copied ✓";
+          toast.classList.add("is-visible");
+          window.clearTimeout(toastTimer);
+          toastTimer = window.setTimeout(() => {
+            copyStatus.textContent = "Copy";
+            toast.classList.remove("is-visible");
+          }, 2500);
+        });
+
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+            drawer.classList.remove("is-open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+
+        const emberCanvas = document.getElementById("ember-canvas");
+        if (emberCanvas && !prefersReduced) {
+          const eCtx = emberCanvas.getContext("2d");
+          let eW = 0;
+          let eH = 0;
+          let embers = [];
+          let lastScrollY = window.scrollY;
+          let scrollBoost = 0;
+          const COLORS = [
+            { r: 225, g: 29, b: 46 },
+            { r: 255, g: 59, b: 76 },
+            { r: 255, g: 112, b: 42 },
+            { r: 255, g: 212, b: 163 },
+          ];
+
+          const initEmbers = () => {
+            eW = window.innerWidth;
+            eH = window.innerHeight;
+            const dpr = Math.min(window.devicePixelRatio || 1, isTouchOrMobile() ? 1.5 : 2);
+            emberCanvas.width = Math.round(eW * dpr);
+            emberCanvas.height = Math.round(eH * dpr);
+            eCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const count = isTouchOrMobile() ? 32 : 68;
+            embers = Array.from({ length: count }, (_, idx) => ({
+              x: Math.random() * eW,
+              y: Math.random() * eH,
+              size: 0.9 + Math.random() * 2,
+              vy: 0.35 + Math.random() * 0.8,
+              swayAmp: 0.25 + Math.random() * 0.5,
+              swayFreq: 0.0008 + Math.random() * 0.0014,
+              phase: Math.random() * Math.PI * 2,
+              baseAlpha: 0.24 + Math.random() * 0.5,
+              c: COLORS[idx % COLORS.length],
+            }));
+          };
+
+          window.addEventListener(
+            "scroll",
+            () => {
+              const nowY = window.scrollY;
+              const delta = nowY - lastScrollY;
+              lastScrollY = nowY;
+              scrollBoost = Math.max(-14, Math.min(14, scrollBoost + delta * 0.08));
+            },
+            { passive: true }
+          );
+
+          const tickEmbers = (now) => {
+            eCtx.clearRect(0, 0, eW, eH);
+            scrollBoost *= 0.92;
+            const isLight = document.documentElement.getAttribute("data-theme") === "light";
+            if (!isLight) {
+              for (let i = 0; i < embers.length; i += 1) {
+                const p = embers[i];
+                p.y += p.vy - scrollBoost * (0.28 + p.size * 0.14);
+                p.x += Math.sin(now * p.swayFreq + p.phase) * p.swayAmp;
+                if (p.y > eH + 12) {
+                  p.y = -12;
+                  p.x = Math.random() * eW;
+                } else if (p.y < -12) {
+                  p.y = eH + 12;
+                  p.x = Math.random() * eW;
+                }
+                if (p.x > eW + 12) p.x = -12;
+                else if (p.x < -12) p.x = eW + 12;
+                const flicker = 0.72 + 0.28 * Math.sin(now * 0.005 + p.phase * 3);
+                const alpha = p.baseAlpha * flicker;
+                eCtx.fillStyle = `rgba(${p.c.r}, ${p.c.g}, ${p.c.b}, ${(alpha * 0.22).toFixed(3)})`;
+                eCtx.beginPath();
+                eCtx.arc(p.x, p.y, p.size * 3.1, 0, Math.PI * 2);
+                eCtx.fill();
+                eCtx.fillStyle = `rgba(${p.c.r}, ${p.c.g}, ${p.c.b}, ${alpha.toFixed(3)})`;
+                eCtx.beginPath();
+                eCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                eCtx.fill();
+              }
+            }
+            requestAnimationFrame(tickEmbers);
+          };
+
+          initEmbers();
+          window.addEventListener("resize", initEmbers);
+          requestAnimationFrame(tickEmbers);
+        }
+      })();
+    </script>
+  </body>
+</html>
